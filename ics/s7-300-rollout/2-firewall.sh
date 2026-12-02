@@ -16,7 +16,8 @@ sed -E -e "s|^(define pub[[:space:]]*=).*|\1 $pub|" \
        -e 's|^(define ics_tcp[[:space:]]*=).*|\1 { 102 }      # S7comm only: Conpot HTTP is off and Snare holds 80 on this box|' \
        -e '/BREAK-GLASS/d' "$TPL" > "$tmp"
 grep -nE '^define (pub|hive_pub_ip|admin_ips|ics_tcp|ics_udp)' "$tmp"
-sudo -n nft -c -f "$tmp" && echo "ruleset check ok"
+sudo -n nft -c -f "$tmp"
+echo "ruleset check ok"
 bk="$LIVE.standard-$(date +%Y%m%d%H%M)"
 sudo -n cp -p "$LIVE" "$bk"; echo "backup: $bk"
 sudo -n systemctl stop honeynet-fw-rollback.timer 2>/dev/null || true
